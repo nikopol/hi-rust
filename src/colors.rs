@@ -222,5 +222,8 @@ pub fn bar(width: usize, cf: f32, color_mode: u32, cheap_mode: bool) -> String {
     out.push_str(&used_char.repeat(used));
     out.push_str(COLOR_RESET);
     out.push_str(&free_char.repeat(free));
+    // trailing separator: a non-breaking space stops kitty from drawing the last
+    // symbol across two cells, as it does when a symbol is followed by a plain space
+    out.push(if cheap_mode { ' ' } else { '\u{a0}' });
     out
 }

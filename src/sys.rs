@@ -124,7 +124,7 @@ pub fn uptime_info(
     let load_val = first_load_val.parse::<f32>().unwrap_or(0.0);
     let cf = (load_val / nbcores).clamp(0.0, 1.0);
     let bar_str = bar(10, cf, color_mode, cheap_mode);
-    let info = format!("{bar_str} {load_str} ({up_part})");
+    let info = format!("{bar_str}{load_str} ({up_part})");
     Some(label_with_info(
         &label,
         &info,
@@ -203,7 +203,7 @@ pub fn mem_info(
                 let used = fields[2].parse::<f32>().unwrap_or(0.0);
                 if total > 0.0 {
                     format!(
-                        "{} {}mo used / {}mo",
+                        "{}{}mo used / {}mo",
                         bar(10, used / total, color_mode, cheap_mode),
                         used as i32,
                         total as i32
@@ -268,7 +268,7 @@ pub fn mem_info(
                 .unwrap_or(0);
             let used = 4096 * (wired + active) / 1024 / 1024;
             format!(
-                "{} {}",
+                "{}{}",
                 bar(10, used as f32 / total as f32, color_mode, cheap_mode),
                 format!("{used}mo used / {total}mo")
             )
