@@ -217,8 +217,8 @@ pub fn bar(width: usize, cf: f32, color_mode: u32, cheap_mode: bool) -> String {
     let color_vec = rgb(color_name, color_mode).unwrap_or_default();
     let mut out = String::new();
     out.push_str(&color_sequence(&color_vec, &None, color_mode));
-    let used_char = if cheap_mode { "#" } else { "⯀" };
-    let free_char = if cheap_mode { "-" } else { "▢" };
+    let used_char = if cheap_mode { "#" } else { "■" };
+    let free_char = if cheap_mode { "-" } else { "□" };
     out.push_str(&used_char.repeat(used));
     out.push_str(COLOR_RESET);
     out.push_str(&free_char.repeat(free));
