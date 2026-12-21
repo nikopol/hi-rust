@@ -216,7 +216,7 @@ default detected color mode on your sys: {cms}
         let info_fg_color = rgb("grey", cfg.color_mode)?;
 
         cfg.text = if text_parts.is_empty() {
-            let hostname = shell("hostname", &cfg.ssh).unwrap_or_else(|| "localhost".into());
+            let hostname = shell("uname -n", &cfg.ssh).unwrap_or_else(|| "localhost".into());
             let clean = hostname.trim();
             clean.split('.').next().unwrap_or(clean).to_string()
         } else {
