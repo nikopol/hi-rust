@@ -1,3 +1,3 @@
 # contributors
-* https://github.com/niko
+* https://github.com/nikopol
 * https://github.com/iomonad
